@@ -1,0 +1,101 @@
+{
+  "name": "neopilot-vscode-theme",
+  "displayName": "NeoPilot Theme",
+  "description": "NeoPilot theme for VS Code",
+  "version": "1.0.0",
+  "publisher": "NeoPilot",
+  "license": "MIT",
+  "galleryBanner": {
+    "color": "#1b1f23",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neopilot-ai/neopilot-vscode-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/neopilot-ai/neopilot-vscode-theme/issues"
+  },
+  "engines": {
+    "vscode": "^1.43.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "neopilot",
+    "ai",
+    "light",
+    "dark",
+    "protanopia",
+    "colorblind"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "NeoPilot Light Default",
+        "uiTheme": "vs",
+        "path": "./themes/light-default.json"
+      },
+      {
+        "label": "NeoPilot Light High Contrast",
+        "uiTheme": "hc-light",
+        "path": "./themes/light-high-contrast.json"
+      },
+      {
+        "label": "NeoPilot Light Colorblind (Beta)",
+        "uiTheme": "vs",
+        "path": "./themes/light-colorblind.json"
+      },
+      {
+        "label": "NeoPilot Dark Default",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-default.json"
+      },
+      {
+        "label": "NeoPilot Dark High Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/dark-high-contrast.json"
+      },
+      {
+        "label": "NeoPilot Dark Colorblind (Beta)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-colorblind.json"
+      },
+      {
+        "label": "NeoPilot Dark Dimmed",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-dimmed.json"
+      },
+      {
+        "label": "NeoPilot Light",
+        "uiTheme": "vs",
+        "path": "./themes/light.json"
+      },
+      {
+        "label": "NeoPilot Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.4.1",
+    "@changesets/cli": "^2.17.0",
+    "chroma-js": "^2.1.2",
+    "color": "^3.1.2",
+    "nodemon": "^2.0.3",
+    "vsce": "^1.100.1"
+  },
+  "scripts": {
+    "start": "nodemon --watch src src/index.js",
+    "build": "node src/index.js && mkdir -p build",
+    "package": "vsce package -o ./build/neopilot-vscode-theme.vsix",
+    "prepublishOnly": "npm run build && vsce publish",
+    "release": "changeset publish"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
